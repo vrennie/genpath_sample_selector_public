@@ -109,14 +109,10 @@ if not confusable_rows.empty:
 # ----------------------------
 # App logic
 # ----------------------------
-st.caption("Clinic codes only. Do not enter patient identifiers. This app does not save lookup entries or send emails.")
 clinic_input_raw = st.text_input("🏥 Enter Clinic Code (e.g., 91E006):", max_chars=32)
 clinic_input_norm = clean_clinic_code(clinic_input_raw) if clinic_input_raw else None
 
 if clinic_input_raw:
-    # Small hint showing what we matched on
-    st.caption(f"Normalized input → **{clinic_input_norm or '∅'}**")
-
     if not clinic_input_norm:
         st.markdown(
             "<div style='color: red; font-size: 24px; text-align: center;'>"
@@ -136,9 +132,7 @@ if clinic_input_raw:
             )
             suggestions = candidates.sort_values('score', ascending=False).head(5)
 
-            html_suggest = ""
-            for _, r in suggestions.iterrows():
-                html_suggest += f"<li>{escape(r['clinic code_raw'])} &nbsp;→&nbsp; {escape(r['clinic code_norm'])}</li>"
+            html_suggest = " or ".join(escape(code) for code in suggestions["clinic code_norm"])
 
             st.markdown(
                 f"""
@@ -149,10 +143,7 @@ if clinic_input_raw:
                   <b>DO NOT create a sample card.</b>
                 </div>
                 <div style='font-size: 18px; margin-top: 8px;'>
-                  <b>Did you mean:</b>
-                  <ul style='text-align: left; display: inline-block; margin-top: 6px;'>
-                    {html_suggest}
-                  </ul>
+                  <b>Did you mean:</b> {html_suggest}
                 </div>
                 """,
                 unsafe_allow_html=True
