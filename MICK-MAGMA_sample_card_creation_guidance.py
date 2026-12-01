@@ -83,6 +83,14 @@ st.markdown("""
     .stTextInput > div > div > input {
         font-size: 24px !important; height: 50px !important; line-height: 50px !important; padding: 6px 14px !important;
     }
+    .stTextInput {
+        width: 100% !important;
+        max-width: 360px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+    .stTextInput input { text-align: center !important; }
+    .stTextInput label { width: 100%; justify-content: center; text-align: center; }
     label { font-size: 22px !important; }
     </style>
 """, unsafe_allow_html=True)
