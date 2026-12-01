@@ -96,7 +96,6 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 st.markdown("<h1 style='text-align: center; font-size: 48px;'>🧬 PARR-TB Clinic Code Checker</h1>", unsafe_allow_html=True)
-st.markdown("<p style='text-align: center; font-size: 20px;'>Checks clinic eligibility from the masterlist and tells you whether to create a sample card.</p>", unsafe_allow_html=True)
 
 required_cols = {'clinic code', 'approved', 'clinic name', 'district'}
 if not required_cols.issubset(df.columns):
