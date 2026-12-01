@@ -142,7 +142,7 @@ if clinic_input_raw:
                   District: Unknown<br>
                   <b>DO NOT create a sample card.</b>
                 </div>
-                <div style='font-size: 18px; margin-top: 8px;'>
+                <div style='color: red; font-size: 28px; text-align: center; margin-top: 8px;'>
                   <b>Did you mean:</b> {html_suggest}
                 </div>
                 """,
