@@ -1,0 +1,8 @@
+.streamlit/secrets.toml
+.env
+.env.*
+*gspread_service_account.json
+*.pem
+*.key
+__pycache__/
+.venv/
